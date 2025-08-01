@@ -39,7 +39,7 @@ const (
 	//This variable should be prepended to any mount path that we return out of the plugin to ensure we make all parties
 	//"agree" where things are stored.
 	hostRootPath = propagatedMountPath + "../../../../../.."
-	volumeBase   = "/mnt/icefo-docker-zfs-volumes"
+	volumeBase   = "/export/docker-zfs-volumes"
 	statePath    = volumeBase + "/state.json"
 )
 

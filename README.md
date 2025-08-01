@@ -3,8 +3,8 @@ Docker volume plugin for creating persistent volumes as a dedicated zfs dataset.
 
 ## Installation
 ```
-$ mkdir /mnt/icefo-docker-zfs-volumes
-$ zfs create -o compression=on -o mountpoint=/mnt/icefo-docker-zfs-volumes dataset/name
+$ mkdir /export/docker-zfs-volumes
+$ zfs create -o compression=on -o mountpoint=/export/docker-zfs-volumes dataset/name
 # Compression is not mandatory but almost free in compute and can make you save a lot of space
 # dataset/name will be the default parent dataset for the volumes
 $ cd in source folder
@@ -13,7 +13,7 @@ $ make && make enable
 
 
 ## Usage
-> Note that created volumes will always have a mountpoint under `/mnt/icefo-docker-zfs-volumes/volumes/`
+> Note that created volumes will always have a mountpoint under `/export/docker-zfs-volumes/volumes/`
 
 ```
 $ docker volume create -d icefo/docker-volume-zfs-plugin:2.2 testVolume
@@ -38,7 +38,7 @@ If you want to use a different root dataset than the default one:
 $ docker volume create -d icefo/docker-volume-zfs-plugin:2.2 -o driver_zfsRootDataset="zpool-docker/test1234" testVolume23
 testVolume23
 ```
-Will create the dataset `zpool-docker/test1234/testVolume23` mounted under /mnt/icefo-docker-zfs-volumes/volumes/testVolume23 
+Will create the dataset `zpool-docker/test1234/testVolume23` mounted under /export/docker-zfs-volumes/volumes/testVolume23 
 
 
 ### Docker compose

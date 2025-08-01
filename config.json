@@ -31,14 +31,14 @@
   },
   "mounts": [
     {
-      "destination": "/mnt/icefo-docker-zfs-volumes",
+      "destination": "/export/docker-zfs-volumes",
       "options": [
         "rbind",
         "rshared",
         "rw"
       ],
       "name": "volumes",
-      "source": "/mnt/icefo-docker-zfs-volumes",
+      "source": "/export/docker-zfs-volumes",
       "type": "bind"
     }
   ],

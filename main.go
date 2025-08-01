@@ -13,7 +13,7 @@ import (
 func main() {
 	lvl := new(slog.LevelVar)
 	lvl.Set(slog.LevelInfo)
-	fh, err := os.OpenFile("/mnt/icefo-docker-zfs-volumes/my_app.log", os.O_WRONLY|os.O_CREATE|os.O_APPEND, 0666)
+	fh, err := os.OpenFile("/export/docker-zfs-volumes/my_app.log", os.O_WRONLY|os.O_CREATE|os.O_APPEND, 0666)
 	if err != nil {
 		println("Failed to create file handler:", err)
 		os.Exit(1)
